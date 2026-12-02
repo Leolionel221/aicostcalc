@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1",
-  "lastUpdated": "2026-11-18",
+  "lastUpdated": "2026-12-02",
   "_note": "Prices are reconciled every day against LiteLLM's public model registry (github.com/BerriAI/litellm) by .github/workflows/sync-prices.yml; `lastChecked` is the date of the latest run, each model's `lastVerified` the last day its values matched. Moves over 60% in a day are held for a human and checked against the provider's own pricing page. Provider pricing can change without notice — verify before making financial decisions.",
   "models": [
     {
@@ -25,9 +25,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "input": 4,
-        "output": 20,
-        "cachedInput": 0.4,
+        "input": 5,
+        "output": 30,
+        "cachedInput": 0.5,
         "cacheWrite": 6.25,
         "batchInput": 2.5,
         "batchOutput": 15,
@@ -61,12 +61,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -86,16 +86,22 @@
           "input": 4,
           "output": 20,
           "note": "Corrected to match LiteLLM registry (site previously listed $5.0/$30.0)"
+        },
+        {
+          "date": "2026-12-02",
+          "input": 5,
+          "output": 30,
+          "note": "Automated sync with LiteLLM registry (was $4/$20)"
         }
       ],
       "i18n": {
         "en": {
           "tagline": "OpenAI's newest flagship — successor to GPT-5.5",
-          "description": "GPT-5.6 is OpenAI's flagship released June 2026, succeeding GPT-5.5 at $4/$20 per 1M tokens — 20% cheaper input and 33% cheaper output than GPT-5.5 — with improved reasoning and tool use. 922K context, 128K max output, 90% caching discount."
+          "description": "GPT-5.6 is OpenAI's flagship released June 2026, succeeding GPT-5.5 at $5/$30 per 1M tokens — 20% cheaper input and 33% cheaper output than GPT-5.5 — with improved reasoning and tool use. 922K context, 128K max output, 90% caching discount."
         },
         "zh": {
           "tagline": "OpenAI 最新旗舰，GPT-5.5 继任者",
-          "description": "GPT-5.6 是 OpenAI 2026 年 6 月发布的旗舰，接替 GPT-5.5，定价 $4/$20（每 1M token）—— 输入便宜 20%、输出便宜 33%，推理与工具调用同步提升。922K 上下文，128K 最大输出，90% 缓存折扣。"
+          "description": "GPT-5.6 是 OpenAI 2026 年 6 月发布的旗舰，接替 GPT-5.5，定价 $5/$30（每 1M token）—— 输入便宜 20%、输出便宜 33%，推理与工具调用同步提升。922K 上下文，128K 最大输出，90% 缓存折扣。"
         }
       }
     },
@@ -121,9 +127,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "input": 4,
-        "output": 20,
-        "cachedInput": 0.4,
+        "input": 5,
+        "output": 30,
+        "cachedInput": 0.5,
         "cacheWrite": 6.25,
         "batchInput": 2.5,
         "batchOutput": 15,
@@ -157,12 +163,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -182,16 +188,22 @@
           "input": 4,
           "output": 20,
           "note": "Corrected to match LiteLLM registry (site previously listed $5.0/$30.0)"
+        },
+        {
+          "date": "2026-12-02",
+          "input": 5,
+          "output": 30,
+          "note": "Automated sync with LiteLLM registry (was $4/$20)"
         }
       ],
       "i18n": {
         "en": {
           "tagline": "The flagship-tier variant of the GPT-5.6 family",
-          "description": "GPT-5.6 Sol is the flagship-tier variant of the 5.6 family (sol/terra/luna), priced identically to base GPT-5.6 at $4/$20 with the same 922K context and 90% caching discount."
+          "description": "GPT-5.6 Sol is the flagship-tier variant of the 5.6 family (sol/terra/luna), priced identically to base GPT-5.6 at $5/$30 with the same 922K context and 90% caching discount."
         },
         "zh": {
           "tagline": "GPT-5.6 家族旗舰档变体",
-          "description": "GPT-5.6 Sol 是 5.6 家族（sol/terra/luna）的旗舰档变体，与基础版 GPT-5.6 同价（$4/$20），同样 922K 上下文和 90% 缓存折扣。"
+          "description": "GPT-5.6 Sol 是 5.6 家族（sol/terra/luna）的旗舰档变体，与基础版 GPT-5.6 同价（$5/$30），同样 922K 上下文和 90% 缓存折扣。"
         }
       }
     },
@@ -252,12 +264,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -347,12 +359,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -443,12 +455,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -532,12 +544,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -622,12 +634,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -712,12 +724,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -802,12 +814,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -892,12 +904,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -981,12 +993,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -1071,12 +1083,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -1159,12 +1171,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -1249,12 +1261,12 @@
         "fineTuning": true,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -1345,12 +1357,12 @@
         "fineTuning": true,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -1435,12 +1447,12 @@
         "fineTuning": true,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -1526,12 +1538,12 @@
         "fineTuning": true,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -1616,12 +1628,12 @@
         "fineTuning": true,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -1705,12 +1717,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -1807,12 +1819,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -1897,12 +1909,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -2076,12 +2088,12 @@
         "fineTuning": true,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -2166,12 +2178,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         }
       ],
       "priceHistory": [
@@ -2251,12 +2263,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         }
       ],
       "priceHistory": [
@@ -2337,12 +2349,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         }
       ],
       "priceHistory": [
@@ -2422,12 +2434,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         }
       ],
       "priceHistory": [
@@ -2507,12 +2519,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         }
       ],
       "priceHistory": [
@@ -2592,12 +2604,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         }
       ],
       "priceHistory": [
@@ -2677,12 +2689,12 @@
         "fineTuning": false,
         "structuredOutput": false
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         }
       ],
       "priceHistory": [
@@ -2762,12 +2774,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         }
       ],
       "priceHistory": [
@@ -2848,12 +2860,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -2939,12 +2951,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -3030,12 +3042,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         }
       ],
       "priceHistory": [
@@ -3049,11 +3061,11 @@
       "i18n": {
         "en": {
           "tagline": "OpenAI's first GPT-6 model — 2.5x the price of GPT-5.6",
-          "description": "GPT-6 Astra opens OpenAI's GPT-6 generation at $10.00 input / $50.00 output per 1M tokens — 2.5x GPT-5.6 on both sides ($4.00/$20.00). 922K context, 128K max output, cached input $1.00/1M, Batch API $5.00/$25.00. A 1,000-in / 500-out call costs $0.03500."
+          "description": "GPT-6 Astra opens OpenAI's GPT-6 generation at $10.00 input / $50.00 output per 1M tokens — 2.5x GPT-5.6 on both sides ($5.00/$30.00). 922K context, 128K max output, cached input $1.00/1M, Batch API $5.00/$25.00. A 1,000-in / 500-out call costs $0.03500."
         },
         "zh": {
           "tagline": "OpenAI 首个 GPT-6 模型，价格是 GPT-5.6 的 2.5 倍",
-          "description": "GPT-6 Astra 开启 OpenAI 的 GPT-6 世代，定价输入 $10.00 / 输出 $50.00（每 1M token）—— 输入输出均为 GPT-5.6（$4.00/$20.00）的 2.5 倍。922K 上下文，128K 最大输出，缓存输入 $1.00/1M，批处理 $5.00/$25.00。一次 1000 输入 / 500 输出的调用约 $0.03500。"
+          "description": "GPT-6 Astra 开启 OpenAI 的 GPT-6 世代，定价输入 $10.00 / 输出 $50.00（每 1M token）—— 输入输出均为 GPT-5.6（$5.00/$30.00）的 2.5 倍。922K 上下文，128K 最大输出，缓存输入 $1.00/1M，批处理 $5.00/$25.00。一次 1000 输入 / 500 输出的调用约 $0.03500。"
         }
       }
     },
@@ -3115,12 +3127,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -3205,12 +3217,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -3296,12 +3308,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -3387,12 +3399,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -3477,12 +3489,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -3501,11 +3513,11 @@
       "i18n": {
         "en": {
           "tagline": "Half the price of GPT-5.6 Sol — the middle tier of GPT-6",
-          "description": "GPT-6 Sol costs $2.00 input / $10.00 output per 1M tokens, exactly half of GPT-5.6 Sol ($4.00/$20.00), with the same 922K context and 128K max output. In the GPT-6 lineup it sits between Astra ($10.00/$50.00) and Luna ($0.10/$0.50) — so despite sharing a name with 5.6's flagship-tier Sol, it is the middle option here. It is priced identically to Claude Sonnet 5 ($2.00/$10.00). Batch API $1.00/$5.00, cached input $0.20/1M."
+          "description": "GPT-6 Sol costs $2.00 input / $10.00 output per 1M tokens, exactly half of GPT-5.6 Sol ($5.00/$30.00), with the same 922K context and 128K max output. In the GPT-6 lineup it sits between Astra ($10.00/$50.00) and Luna ($0.10/$0.50) — so despite sharing a name with 5.6's flagship-tier Sol, it is the middle option here. It is priced identically to Claude Sonnet 5 ($2.00/$10.00). Batch API $1.00/$5.00, cached input $0.20/1M."
         },
         "zh": {
           "tagline": "价格是 GPT-5.6 Sol 的一半，GPT-6 家族的中档",
-          "description": "GPT-6 Sol 定价输入 $2.00 / 输出 $10.00（每 1M token），正好是 GPT-5.6 Sol（$4.00/$20.00）的一半，上下文同为 922K、最大输出 128K。在 GPT-6 家族里它介于 Astra（$10.00/$50.00）和 Luna（$0.10/$0.50）之间 —— 名字虽然和 5.6 的旗舰档 Sol 相同，在这里却是中档。它与 Claude Sonnet 5（$2.00/$10.00）完全同价。批处理 $1.00/$5.00，缓存输入 $0.20/1M。"
+          "description": "GPT-6 Sol 定价输入 $2.00 / 输出 $10.00（每 1M token），正好是 GPT-5.6 Sol（$5.00/$30.00）的一半，上下文同为 922K、最大输出 128K。在 GPT-6 家族里它介于 Astra（$10.00/$50.00）和 Luna（$0.10/$0.50）之间 —— 名字虽然和 5.6 的旗舰档 Sol 相同，在这里却是中档。它与 Claude Sonnet 5（$2.00/$10.00）完全同价。批处理 $1.00/$5.00，缓存输入 $0.20/1M。"
         }
       }
     },
@@ -3567,12 +3579,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -3658,12 +3670,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -3753,7 +3765,7 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "official",
@@ -3768,7 +3780,7 @@
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -3787,11 +3799,11 @@
       "i18n": {
         "en": {
           "tagline": "Sonnet 5's price, near-Opus results, 30% faster",
-          "description": "Claude Sonnet 5.5 keeps Sonnet 5's $2.00 input / $10.00 output per 1M tokens but halves cached input to $0.10, and Anthropic describes it as a faster, lower-cost complement to Opus 5.5 — over 30% faster than Sonnet 5 and within a few points of Opus 5.5 on most of its published agentic benchmarks. Opus 5.5 ($4.00/$20.00) remains the pick for the hardest open-ended work. 1M context, 128K max output, Batch API at $1.00/$5.00. A 1,000-in / 500-out call costs $0.00700."
+          "description": "Claude Sonnet 5.5 keeps Sonnet 5's $2.00 input / $10.00 output per 1M tokens but halves cached input to $0.10, and Anthropic describes it as a faster, lower-cost complement to Opus 5.5 — over 30% faster than Sonnet 5 and within a few points of Opus 5.5 on most of its published agentic benchmarks. Opus 5.5 ($5.00/$30.00) remains the pick for the hardest open-ended work. 1M context, 128K max output, Batch API at $1.00/$5.00. A 1,000-in / 500-out call costs $0.00700."
         },
         "zh": {
           "tagline": "Sonnet 5 的价格，接近 Opus 的表现，快 30%",
-          "description": "Claude Sonnet 5.5 沿用 Sonnet 5 的输入 $2.00 / 输出 $10.00（每 1M token），缓存输入减半至 $0.10。Anthropic 将它定位为 Opus 5.5 更快、更便宜的搭档：比 Sonnet 5 快 30% 以上，在官方公布的多数智能体基准上与 Opus 5.5 只差几个点；最难的开放式任务仍推荐 Opus 5.5（$4.00/$20.00）。1M 上下文，128K 最大输出，Batch API $1.00/$5.00。一次 1000 输入 / 500 输出的调用约 $0.00700。"
+          "description": "Claude Sonnet 5.5 沿用 Sonnet 5 的输入 $2.00 / 输出 $10.00（每 1M token），缓存输入减半至 $0.10。Anthropic 将它定位为 Opus 5.5 更快、更便宜的搭档：比 Sonnet 5 快 30% 以上，在官方公布的多数智能体基准上与 Opus 5.5 只差几个点；最难的开放式任务仍推荐 Opus 5.5（$5.00/$30.00）。1M 上下文，128K 最大输出，Batch API $1.00/$5.00。一次 1000 输入 / 500 输出的调用约 $0.00700。"
         }
       }
     },
@@ -3854,7 +3866,7 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "official",
@@ -3864,7 +3876,7 @@
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -3950,7 +3962,7 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "official",
@@ -3965,7 +3977,7 @@
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -4051,7 +4063,7 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "official",
@@ -4066,7 +4078,7 @@
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         }
       ],
       "priceHistory": [
@@ -4159,7 +4171,7 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "official",
@@ -4169,7 +4181,7 @@
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -4254,12 +4266,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -4354,12 +4366,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -4448,12 +4460,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -4542,12 +4554,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -4636,12 +4648,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -4730,12 +4742,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-02",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-11-30"
+          "fetchedAt": "2026-12-02"
         },
         {
           "type": "official",
@@ -4767,5 +4779,5 @@
       }
     }
   ],
-  "lastChecked": "2026-11-30"
+  "lastChecked": "2026-12-02"
 }
