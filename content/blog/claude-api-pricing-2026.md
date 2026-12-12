@@ -45,7 +45,7 @@ Haiku 5.5 is the only current Claude model without flat pricing across its whole
 - **Prompts up to 100K tokens:** {{price:claude-haiku-5-5}}
 - **Prompts over 100K tokens:** $0.50 input / $2.50 output per 1M tokens (Anthropic's published rate), 5× the per-token price
 
-Our calculator and the tables on this page show the up-to-100K price. If you're feeding Haiku long documents, compare the over-100K rate with Sonnet 5.5's flat {{pair:claude-sonnet-5-5}} before you assume Haiku is the cheap option. Splitting a long document into chunks under 100K tokens keeps you on the lower rate.
+The tables here use the up-to-100K price. The calculator applies the correct tier to the whole request, including cache hits. If you're feeding Haiku long documents, compare the over-100K rate with Sonnet 5.5's flat {{pair:claude-sonnet-5-5}} before you assume Haiku is the cheap option. Splitting a long document into chunks under 100K tokens keeps you on the lower rate.
 
 **The tokenizer counts more tokens.** Haiku 5.5 uses a newer tokenizer that produces roughly 30% more tokens than Haiku 4.5 did for the same text. Within 100K, Haiku 5.5 costs 90% less per token than Haiku 4.5 did. Anthropic puts the average real-world saving at about 75%. If you're sizing a migration from Haiku 4.5 usage logs, add about 30% to the token counts, then apply the new prices. Don't rely only on the per-token price cut.
 

@@ -7,7 +7,8 @@ import {
   calculateComparison,
   estimateMonthlyCost,
 } from "./calculator";
-import type { Model } from "./types";
+import type { Model, ModelsData } from "./types";
+import catalog from "@/data/models.json";
 
 // ----- Test fixtures -----
 
@@ -300,5 +301,59 @@ describe("estimateMonthlyCost", () => {
     expect(result.daily).toBe(1);
     expect(result.monthly).toBe(30);
     expect(result.yearly).toBe(365);
+  });
+});
+
+describe("published long-context tiers", () => {
+  const get = (id: string) => (catalog as ModelsData).models.find((m) => m.id === id)!;
+  const astra = get("gpt-6-3-astra");
+
+  it.each([
+    [272_000, 2.576, 1.5424, 1.288],
+    [272_001, 4.952016, 2.8848084, 2.476008],
+    [300_000, 5.4, 3.12, 2.7],
+  ])("prices the entire request for %i input, including cache hits", (input, standard, cached, batch) => {
+    const result = calculateComparison(input, 10_000, astra, 0.5);
+    expect(result.standard.totalCost).toBeCloseTo(standard, 10);
+    expect(result.cached?.totalCost).toBeCloseTo(cached, 10);
+    expect(result.batch?.totalCost).toBeCloseTo(batch, 10);
+  });
+
+  it.each([
+    ["gpt-6-2-astra", 2.576, 4.952016],
+    ["gpt-6-2-sol", 0.644, 1.238004],
+    ["gpt-6-1-terra", 0.322, 0.619002],
+    ["gpt-5-6-sol", 1.66, 3.17001],
+    ["gpt-5-6", 1.66, 3.17001],
+    ["gpt-5-5-pro", 9.96, 19.02006],
+  ] as const)("applies the vendor tier to %s, not just to the latest Astra", (id, short, long) => {
+    const model = get(id);
+    expect(calculateStandard(272_000, 10_000, model).totalCost).toBeCloseTo(short, 10);
+    expect(calculateStandard(272_001, 10_000, model).totalCost).toBeCloseTo(long, 10);
+  });
+
+  it("uses Anthropic’s independent 100K threshold and fivefold prices", () => {
+    const haiku = get("claude-haiku-5-5");
+    expect(calculateStandard(100_000, 1000, haiku).totalCost).toBeCloseTo(0.0105, 10);
+    const long = calculateComparison(100_001, 1000, haiku, 0.5);
+    expect(long.standard.totalCost).toBeCloseTo(0.0525005, 10);
+    expect(long.cached?.totalCost).toBeCloseTo(0.030000275, 10);
+    expect(long.batch?.totalCost).toBeCloseTo(0.02625025, 10);
+  });
+
+  it("does not substitute a short-context cache rate when no long rate is known", () => {
+    const restricted = get("gpt-5-6-cyber");
+    expect(calculateCached(272_001, 10_000, restricted, 0.5)).toBeNull();
+    expect(calculateStandard(272_001, 10_000, restricted).totalCost).toBeCloseTo(7.925025, 10);
+  });
+
+  it("leaves other models, null rates and short requests alone", () => {
+    expect(calculateCached(300_000, 10_000, astra, 1)?.totalCost).toBeCloseTo(0.84, 10);
+    expect(calculateStandard(300_000, 10_000, get("claude-sonnet-5-5")).totalCost).toBeCloseTo(0.70, 10);
+    const pro = get("gpt-5-5-pro");
+    expect(calculateBatch(272_001, 10_000, pro)).toBeNull();
+    expect(calculateBatch(272_000, 10_000, pro)).not.toBeNull();
+    expect(calculateCached(272_001, 10_000, pro, 1)).toBeNull();
+    expect(astra.pricing.input).toBe(8);
   });
 });

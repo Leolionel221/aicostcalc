@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Model } from "./types";
 import { buildFAQs } from "./faq";
-import { formatContext } from "./utils";
+import { formatContext, formatRate } from "./utils";
 
 const SITE_URL = "https://aicostcalc.net";
 const SITE_NAME = "AI API Cost Calculator";
@@ -28,7 +28,7 @@ export function modelMetadata(model: Model): Metadata {
   // phrasing we optimised for is not the phrasing people search. Both phrases
   // stay in the title so the position we already hold is not thrown away.
   const title = `${model.name} API Pricing — Cost Calculator 2026`;
-  const description = `${model.name} API pricing from ${model.provider}: $${model.pricing.input.toFixed(2)} per 1M input tokens, $${model.pricing.output.toFixed(2)} per 1M output. Calculate your exact cost and compare with other LLMs. Verified ${model.lastVerified}.`;
+  const description = `${model.name} API pricing from ${model.provider}: $${formatRate(model.pricing.input)} per 1M input tokens, $${formatRate(model.pricing.output)} per 1M output. Calculate your exact cost and compare with other LLMs. Verified ${model.lastVerified}.`;
   const url = modelUrl(model.id);
 
   return {
@@ -144,27 +144,27 @@ export function reportPriceUrl(model: Model): string {
     `**Provider**: ${model.provider}`,
     ``,
     `Current values shown on the site (please tell us which is wrong):`,
-    `- Input: $${model.pricing.input.toFixed(2)} / 1M tokens`,
-    `- Output: $${model.pricing.output.toFixed(2)} / 1M tokens`,
+    `- Input: $${formatRate(model.pricing.input)} / 1M tokens`,
+    `- Output: $${formatRate(model.pricing.output)} / 1M tokens`,
   ];
   if (model.pricing.cachedInput !== null) {
     lines.push(
-      `- Cached input: $${model.pricing.cachedInput.toFixed(2)} / 1M tokens`,
+      `- Cached input: $${formatRate(model.pricing.cachedInput)} / 1M tokens`,
     );
   }
   if (model.pricing.cacheWrite !== null) {
     lines.push(
-      `- Cache write: $${model.pricing.cacheWrite.toFixed(2)} / 1M tokens`,
+      `- Cache write: $${formatRate(model.pricing.cacheWrite)} / 1M tokens`,
     );
   }
   if (model.pricing.batchInput !== null) {
     lines.push(
-      `- Batch input: $${model.pricing.batchInput.toFixed(2)} / 1M tokens`,
+      `- Batch input: $${formatRate(model.pricing.batchInput)} / 1M tokens`,
     );
   }
   if (model.pricing.batchOutput !== null) {
     lines.push(
-      `- Batch output: $${model.pricing.batchOutput.toFixed(2)} / 1M tokens`,
+      `- Batch output: $${formatRate(model.pricing.batchOutput)} / 1M tokens`,
     );
   }
   lines.push(

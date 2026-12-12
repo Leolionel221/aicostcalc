@@ -1,103 +1,52 @@
-/**
- * Keep marketing copy in step with a price change the sync just applied.
- *
- * The sync corrects `pricing.*` fields unattended, but taglines and
- * descriptions quote those same numbers in prose. On 2026-09-13 the bot moved
- * deepseek-v4-flash to $0.30/$1.20 while its description kept saying
- * "$0.44 input / $1.32 output" — the price table and the sentence above it
- * disagreed for ten days. Auto-drafted copy quotes prices too, so every draft
- * would go stale on its first price change.
- *
- * Two rules, deliberately narrow:
- *   - A model's own old prices are rewritten in that model's own copy.
- *   - An old "$in/$out" pair is rewritten in every model's copy — pairs are
- *     how siblings are cited ("GPT-5.6 ($4.00/$20.00)") and specific enough
- *     not to collide.
- * Derived claims ("20% cheaper than…") cannot be rewritten mechanically; those
- * models are reported so a human can re-read them.
- */
+import { money } from "./model-draft.mjs";
 
-const FIELDS = ["tagline", "description"];
+// Never infer ownership from a dollar amount. GPT-5.6 and Opus 5.5 both
+// cost $4/$20 at one point. Only edit recognizable first-party draft slots;
+// put prose, peer citations and derived comparisons on the review list.
+function updateDraft(text, name, before, after) {
+  const prefixes = (price) => [
+    `${name} — ${money(price.input)}/${money(price.output)} per 1M`,
+    `${name} is priced at ${money(price.input)} input / ${money(price.output)} output per 1M`,
+    `${name} —— 输入 ${money(price.input)} / 输出 ${money(price.output)}（每 1M`,
+    `${name} 定价为输入 ${money(price.input)} / 输出 ${money(price.output)}（每 1M`,
+  ];
+  const old = prefixes(before);
+  const index = old.findIndex((prefix) => text.startsWith(prefix));
+  if (index < 0) return text;
+  let next = prefixes(after)[index] + text.slice(old[index].length);
 
-/** Every way a price is written in our copy: "$4.00", and "$4" / "$0.5" for short forms. */
-function forms(v) {
-  const out = new Set([`$${v.toFixed(2)}`]);
-  if (Number.isInteger(v)) out.add(`$${v}`);
-  else if (Math.round(v * 10) === v * 10) out.add(`$${v.toFixed(1)}`);
-  return [...out];
-}
-
-/** Two-decimal forms become two-decimal; short forms stay short when the new value allows. */
-function render(form, to) {
-  const twoDecimals = /\.\d\d$/.test(form);
-  return twoDecimals || !Number.isInteger(to) ? `$${to.toFixed(2)}` : `$${to}`;
-}
-
-const esc = (s) => s.replace(/[$.]/g, "\\$&");
-// Not followed by another digit or by ".digit": "$4" never eats "$4.50", "$4/$20" never eats "$4/$200".
-const END = "(?![0-9]|\\.[0-9])";
-
-// A lone price only — never one half of a "$x/$y" pair. Own prices appear as
-// "$X input / $Y output" (spaced) or as a pair, which replacePair handles; a
-// tight "$x/$y" inside a model's own copy is a citation of some other model,
-// and rewriting half of it corrupts the citation ("$4/$200" -> "$3/$200").
-const LONE_BEFORE = "(?<!/)";
-const LONE_AFTER = "(?!/\\$)";
-
-function replaceMoney(text, from, to) {
-  let changed = false;
-  for (const f of forms(from)) {
-    const next = text.replace(new RegExp(LONE_BEFORE + esc(f) + END + LONE_AFTER, "g"), render(f, to));
-    if (next !== text) { changed = true; text = next; }
+  if (before.cachedInput != null && after.cachedInput != null) {
+    for (const label of [". Cached input ", "。缓存输入 "]) {
+      next = next.replace(`${label}${money(before.cachedInput)}/1M`,
+        () => `${label}${money(after.cachedInput)}/1M`);
+    }
   }
-  return { text, changed };
-}
-
-function replacePair(text, before, after) {
-  let changed = false;
-  for (const fi of forms(before.input)) for (const fo of forms(before.output)) {
-    const re = new RegExp(esc(fi) + "/" + esc(fo) + END, "g");
-    const next = text.replace(re, `${render(fi, after.input)}/${render(fo, after.output)}`);
-    if (next !== text) { changed = true; text = next; }
+  const call = (p) => `$${(p.input / 1000 + p.output / 2000).toFixed(5)}`;
+  for (const label of ["A 1,000-in / 500-out call costs ", "一次 1000 输入 / 500 输出的调用约 "]) {
+    next = next.replace(label + call(before), () => label + call(after));
   }
-  return { text, changed };
+  return next;
 }
 
-const COMPARATIVE = /\d+%\s*(cheaper|more)|\d+(\.\d+)?x\s|便宜\s*\d+%|的\s*\d+(\.\d+)?\s*倍/;
-
-/**
- * @param changes  [{ model, before: {input,output,cachedInput}, after: {...} }]
- * @param models   the full dataset (mutated in place)
- * @returns { rewritten: string[], review: string[] }
- */
 export function rewriteCopy(changes, models) {
   const rewritten = new Set();
   const review = new Set();
-
   for (const { model, before, after } of changes) {
-    // 1) everyone's copy, first: the old in/out pair as a citation
-    if (before.input !== after.input || before.output !== after.output) {
-      for (const m of models) for (const lang of ["en", "zh"]) for (const f of FIELDS) {
-        const r = replacePair(m.i18n[lang][f], before, after);
-        if (r.changed) { m.i18n[lang][f] = r.text; rewritten.add(m.id); }
+    for (const lang of ["en", "zh"]) {
+      for (const key of ["tagline", "description"]) {
+        const copy = model.i18n[lang];
+        const next = updateDraft(copy[key], model.name, before, after);
+        if (copy[key] !== next) {
+          copy[key] = next;
+          rewritten.add(model.id);
+        }
       }
     }
-    // 2) the model's own copy, lone prices only: every changed price field
-    for (const key of ["input", "output", "cachedInput"]) {
-      const a = before[key], b = after[key];
-      if (a == null || b == null || a === b) continue;
-      for (const lang of ["en", "zh"]) for (const f of FIELDS) {
-        const r = replaceMoney(model.i18n[lang][f], a, b);
-        if (r.changed) { model.i18n[lang][f] = r.text; rewritten.add(model.id); }
-      }
-    }
-    // 3) anything with a derived comparison needs eyes
-    for (const m of models) {
-      const cites = m.id === model.id ||
-        FIELDS.some((f) => m.i18n.en[f].includes(model.name));
-      if (cites && FIELDS.some((f) => COMPARATIVE.test(m.i18n.en[f]) || COMPARATIVE.test(m.i18n.zh[f]))) {
-        review.add(m.id);
-      }
+    // Numeric pairs in other records are never sufficient evidence to edit.
+    for (const other of models) {
+      if (other.id === model.id || ["en", "zh"].some((lang) =>
+        Object.values(other.i18n[lang]).some((text) => text.includes(model.name))
+      )) review.add(other.id);
     }
   }
   return { rewritten: [...rewritten], review: [...review] };

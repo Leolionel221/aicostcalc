@@ -1,5 +1,6 @@
 import modelsData from "@/data/models.json";
 import type { Model, ModelsData } from "./types";
+import { formatRate, formatContext } from "./utils";
 import { calculateStandard } from "./calculator";
 
 const data = modelsData as ModelsData;
@@ -30,13 +31,7 @@ function need(id: string, token: string): Model {
 }
 
 function usd(n: number): string {
-  return n >= 1 ? `$${n.toFixed(2)}` : `$${n.toFixed(2)}`;
-}
-
-function ctxLabel(tokens: number): string {
-  return tokens >= 1_000_000
-    ? `${(tokens / 1_000_000).toFixed(tokens % 1_000_000 === 0 ? 0 : 1)}M`
-    : `${Math.round(tokens / 1000)}K`;
+  return `$${formatRate(n)}`;
 }
 
 /** Single-call cost used for the cheapest ranking: 1000 in + 500 out. */
@@ -102,7 +97,7 @@ const HANDLERS: Record<string, Handler> = {
     }
     return `${usd(p.batchInput)}/${usd(p.batchOutput)}`;
   },
-  ctx: (id, t) => ctxLabel(need(id, t).limits.contextWindow),
+  ctx: (id, t) => formatContext(need(id, t).limits.contextWindow),
   call: (id, t) => `$${callCost(need(id, t)).toFixed(5)}`,
 };
 

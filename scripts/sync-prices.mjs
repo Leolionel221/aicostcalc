@@ -34,6 +34,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { buildDraft } from "./lib/model-draft.mjs";
 import { rewriteCopy } from "./lib/copy-rewrite.mjs";
 
@@ -157,12 +158,40 @@ async function fetchRegistry() {
   throw new Error(`registry fetch failed after ${attempts} attempts: ${lastError.message}`);
 }
 
-function diffModel(model, entry) {
+// A published price schedule, not a general exemption to the drift guard.
+// Google text pricing: https://aistudio.google.com/docs/pricing#gemini-3.6-flash
+// Switch only the exact known promotional card. Ignore early / lagging copies
+// of the other card in the feed; unrelated changes still go through review.
+const flashPromo = { input: 0.75, output: 3.75, cachedInput: 0.075, batchInput: 0.375, batchOutput: 1.875 };
+const flashRegular = { input: 1.5, output: 7.5, cachedInput: 0.15, batchInput: 0.75, batchOutput: 3.75 };
+const matches = (prices, card) => Object.keys(card).every((k) => prices[k] === card[k]);
+
+export function diffModel(model, entry, today) {
+  // Retired prices are historical. A later registry row must not silently
+  // change what we quote for requests made before shutdown.
+  if (model.status === "deprecated") return [];
   const changes = [];
   const push = (field, from, to) => {
     if (to == null || from === to) return;
     changes.push({ field, from, to });
   };
+  if (model.id === "gemini-3-6-flash") {
+    const raw = {
+      input: per1M(entry.input_cost_per_token),
+      output: per1M(entry.output_cost_per_token),
+      cachedInput: per1M(entry.cache_read_input_token_cost),
+    };
+    const knownFeed = [flashPromo, flashRegular].some((card) =>
+      Object.keys(raw).every((k) => raw[k] == null || raw[k] === card[k]));
+    if (knownFeed && (matches(model.pricing, flashPromo) || matches(model.pricing, flashRegular))) {
+      if (today >= "2027-01-01" && matches(model.pricing, flashPromo)) {
+        return Object.entries(flashRegular).map(([key, to]) => ({
+          field: `pricing.${key}`, from: flashPromo[key], to, scheduled: true,
+        }));
+      }
+      return [];
+    }
+  }
   push("pricing.input", model.pricing.input, per1M(entry.input_cost_per_token));
   push("pricing.output", model.pricing.output, per1M(entry.output_cost_per_token));
   // Also fills a missing cached price, not just updates one. Only checking models
@@ -172,8 +201,12 @@ function diffModel(model, entry) {
   if (model.pricing.cachedInput != null || model.supports.caching) {
     push("pricing.cachedInput", model.pricing.cachedInput, per1M(entry.cache_read_input_token_cost));
   }
-  const ctx = entry.max_input_tokens ? Math.round(entry.max_input_tokens) : null;
-  push("limits.contextWindow", model.limits.contextWindow, ctx);
+  // max_input_tokens is not the total context window. Until a model has a
+  // separately reviewed total, keep its previous registry-only approximation.
+  if (model.limits.maxInput == null && !model.pricing.longContext) {
+    const ctx = entry.max_input_tokens ? Math.round(entry.max_input_tokens) : null;
+    push("limits.contextWindow", model.limits.contextWindow, ctx);
+  }
   const out = entry.max_output_tokens ? Math.round(entry.max_output_tokens) : null;
   push("limits.maxOutput", model.limits.maxOutput, out);
   return changes;
@@ -274,7 +307,8 @@ async function main() {
       pinned.push({ model, pin });
       continue;
     }
-    const changes = diffModel(model, entry);
+    if (model.status === "deprecated") continue;
+    const changes = diffModel(model, entry, today);
     if (changes.length) drift.push({ model, changes });
     else confirmed.push(model);
   }
@@ -291,7 +325,7 @@ async function main() {
   for (const entry of drift) {
     const bad = entry.changes.filter(
       // Filling a missing value is not a price move; pct() would call it infinite.
-      (c) => c.field.startsWith("pricing") && c.from != null && pct(c.from, c.to) > MAX_DELTA_PCT,
+      (c) => !c.scheduled && c.field.startsWith("pricing") && c.from != null && pct(c.from, c.to) > MAX_DELTA_PCT,
     );
     if (bad.length) {
       for (const c of bad) {
@@ -428,7 +462,9 @@ async function main() {
           date: today,
           input: model.pricing.input,
           output: model.pricing.output,
-          note: `Automated sync with LiteLLM registry (was $${before.input}/$${before.output})`,
+          note: changes.some((c) => c.scheduled)
+            ? "Scheduled Google text pricing effective 2027-01-01 (including Batch)"
+            : `Automated sync with LiteLLM registry (was $${before.input}/$${before.output})`,
         });
       }
     }
@@ -440,7 +476,7 @@ async function main() {
       }
       if (review.length) {
         console.log(`### 👀 Copy to re-read (${review.length})\n`);
-        console.log(`These cite a moved price in a derived claim ("N% cheaper", "Nx"), which cannot be rewritten mechanically: ${review.map((id) => `\`${id}\``).join(", ")}\n`);
+        console.log(`Check price changes, peer citations and derived claims. Only explicit first-party draft slots are rewritten: ${review.map((id) => `\`${id}\``).join(", ")}\n`);
       }
     }
     data.lastUpdated = today;
@@ -485,7 +521,9 @@ async function main() {
   process.exit(safeDrift.length || news.length || deprecations.length || retiredToday.length ? 1 : 0);
 }
 
-main().catch((err) => {
-  console.error(`sync failed: ${err.message}`);
-  process.exit(2);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error(`sync failed: ${err.message}`);
+    process.exit(2);
+  });
+}

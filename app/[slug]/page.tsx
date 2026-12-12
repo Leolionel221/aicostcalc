@@ -20,7 +20,7 @@ import {
   faqJsonLd,
   reportPriceUrl,
 } from "@/lib/seo";
-import { formatContext } from "@/lib/utils";
+import { formatContext, formatRate } from "@/lib/utils";
 
 const data = modelsData as ModelsData;
 
@@ -66,6 +66,9 @@ export default async function ModelPage({
   const { slug } = await params;
   const model = findModelBySlug(slug);
   if (!model) notFound();
+
+  const source = model.sources.find((s) => s.type === "official") ?? model.sources[0];
+  const tier = model.pricing.longContext;
 
   // Top 5 alternative models for comparison (excluding self), sorted by cost ascending @1k+500
   const alternatives = data.models
@@ -147,16 +150,16 @@ export default async function ModelPage({
               <DraftNotice model={model} />
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <div className="rounded-lg border border-border p-3">
-                  <div className="text-xs text-muted-foreground">Input</div>
+                  <div className="text-xs text-muted-foreground">Input{tier && " (base)"}</div>
                   <div className="text-lg font-semibold font-mono tabular-nums">
-                    ${model.pricing.input.toFixed(2)}
+                    ${formatRate(model.pricing.input)}
                   </div>
                   <div className="text-[10px] text-muted-foreground">per 1M tokens</div>
                 </div>
                 <div className="rounded-lg border border-border p-3">
-                  <div className="text-xs text-muted-foreground">Output</div>
+                  <div className="text-xs text-muted-foreground">Output{tier && " (base)"}</div>
                   <div className="text-lg font-semibold font-mono tabular-nums">
-                    ${model.pricing.output.toFixed(2)}
+                    ${formatRate(model.pricing.output)}
                   </div>
                   <div className="text-[10px] text-muted-foreground">per 1M tokens</div>
                 </div>
@@ -165,7 +168,9 @@ export default async function ModelPage({
                   <div className="text-lg font-semibold font-mono tabular-nums">
                     {formatContext(model.limits.contextWindow)}
                   </div>
-                  <div className="text-[10px] text-muted-foreground">tokens</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    {model.limits.maxInput ? `${formatContext(model.limits.maxInput)} max input` : "tokens"}
+                  </div>
                 </div>
                 {/* The registry carries no release dates, so for about half the models
                     we only know when we started listing them — say that, rather than "—". */}
@@ -211,15 +216,15 @@ export default async function ModelPage({
           </div>
           <p className="text-xs text-muted-foreground mt-4 text-center">
             Last verified {model.lastVerified} ·{" "}
-            <a
-              href={model.sources[0]?.url}
+            {source && <a
+              href={source.url}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 underline hover:text-foreground"
             >
-              {model.provider} official pricing
+              {source.type === "official" ? `${model.provider} official pricing` : "Community pricing source"}
               <ExternalLink className="h-3 w-3" />
-            </a>
+            </a>}
             {" "}·{" "}
             <a
               href={reportPriceUrl(model)}
@@ -406,8 +411,8 @@ export default async function ModelPage({
                   {alt.i18n.en.tagline}
                 </div>
                 <div className="flex justify-between text-xs font-mono tabular-nums">
-                  <span>${alt.pricing.input.toFixed(2)} in</span>
-                  <span>${alt.pricing.output.toFixed(2)} out</span>
+                  <span>${formatRate(alt.pricing.input)} in</span>
+                  <span>${formatRate(alt.pricing.output)} out</span>
                 </div>
               </Link>
             ))}

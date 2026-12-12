@@ -4,6 +4,15 @@ export type ModelStatus = "active" | "deprecated" | "preview" | "legacy";
 export type ModelCategory = "flagship" | "balanced" | "small" | "reasoning" | "open-source";
 
 export interface ModelPricing {
+  /** Whole request above this input count, not a marginal token surcharge. */
+  longContext?: {
+    aboveInputTokens: number;
+    inputMultiplier: number;
+    outputMultiplier: number;
+    batch: boolean;
+    /** False if no long-context cached-read rate has been verified. */
+    cachedReads?: boolean;
+  };
   currency: "USD";
   unit: "per_1m_tokens";
   input: number;
@@ -21,6 +30,7 @@ export interface ModelPricing {
 
 export interface ModelLimits {
   contextWindow: number;
+  maxInput?: number;
   maxOutput: number;
   maxImagesPerRequest: number | null;
   knowledgeCutoff: string | null;

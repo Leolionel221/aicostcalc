@@ -1,5 +1,5 @@
 import type { Model } from "./types";
-import { formatContext } from "./utils";
+import { formatContext, formatRate } from "./utils";
 
 export interface FAQItem {
   q: string;
@@ -15,18 +15,22 @@ export interface FAQItem {
  * guarantees that, rather than a second hand-maintained copy.
  */
 export function buildFAQs(model: Model): FAQItem[] {
-  const inputPrice = `$${model.pricing.input.toFixed(2)}`;
-  const outputPrice = `$${model.pricing.output.toFixed(2)}`;
+  const inputPrice = `$${formatRate(model.pricing.input)}`;
+  const outputPrice = `$${formatRate(model.pricing.output)}`;
   const ctx = `${formatContext(model.limits.contextWindow)}`;
 
+  const tier = model.pricing.longContext;
+  const scope = tier ? ` for up to ${formatContext(tier.aboveInputTokens)} input tokens` : "";
   const faqs: FAQItem[] = [
     {
       q: `How much does ${model.name} cost per API call?`,
-      a: `${model.name} costs ${inputPrice} per 1M input tokens and ${outputPrice} per 1M output tokens. A typical chat call (1000 input + 500 output tokens) costs approximately $${(model.pricing.input / 1000 + model.pricing.output / 2000).toFixed(4)}. Use the calculator above to estimate your specific use case.`,
+      a: `${model.name} costs ${inputPrice} per 1M input tokens and ${outputPrice} per 1M output tokens${scope}. A typical chat call (1000 input + 500 output tokens) costs approximately $${(model.pricing.input / 1000 + model.pricing.output / 2000).toFixed(4)}. Use the calculator above to estimate your specific use case.`,
     },
     {
       q: `What's the context window of ${model.name}?`,
       a: `${model.name} supports a ${ctx} token context window with a max output of ${model.limits.maxOutput.toLocaleString()} tokens.${
+        model.limits.maxInput ? ` Maximum input: ${formatContext(model.limits.maxInput)} tokens.` : ""
+      }${
         model.limits.knowledgeCutoff
           ? ` Knowledge cutoff: ${model.limits.knowledgeCutoff}.`
           : ""
@@ -34,20 +38,27 @@ export function buildFAQs(model: Model): FAQItem[] {
     },
   ];
 
+  if (tier) {
+    faqs.push({
+      q: `When does long-context pricing apply to ${model.name}?`,
+      a: `Above ${tier.aboveInputTokens.toLocaleString("en-US")} input tokens, the entire request is billed at ${tier.inputMultiplier}× input and ${tier.outputMultiplier}× output rates.${tier.batch ? " This includes cached reads and Batch requests." : " No long-context Batch rate is listed."}`,
+    });
+  }
+
   if (model.supports.caching && model.pricing.cachedInput !== null) {
     const savings = Math.round(
       ((model.pricing.input - model.pricing.cachedInput) / model.pricing.input) * 100,
     );
     faqs.push({
       q: `Does ${model.name} support prompt caching?`,
-      a: `Yes. Cached input is priced at $${model.pricing.cachedInput.toFixed(2)} per 1M tokens — ${savings}% cheaper than uncached input. This is especially valuable for repeated system prompts, long-context retrieval, and chat threads with shared history.`,
+      a: `Yes. Cached input is priced at $${formatRate(model.pricing.cachedInput)} per 1M tokens${scope} — ${savings}% cheaper than uncached input. This is especially valuable for repeated system prompts, long-context retrieval, and chat threads with shared history.`,
     });
   }
 
-  if (model.supports.batch && model.pricing.batchInput !== null) {
+  if (model.supports.batch && model.pricing.batchInput !== null && model.pricing.batchOutput !== null) {
     faqs.push({
       q: `Can I use the Batch API with ${model.name}?`,
-      a: `Yes. ${model.name} supports the Batch API at $${model.pricing.batchInput.toFixed(2)} input / $${model.pricing.batchOutput?.toFixed(2)} output per 1M tokens — typically 50% off standard pricing. Batch jobs complete within ~24 hours, ideal for non-realtime workloads like overnight data processing or content generation pipelines.`,
+      a: `Yes. ${model.name} supports the Batch API at $${formatRate(model.pricing.batchInput)} input / $${formatRate(model.pricing.batchOutput)} output per 1M tokens${scope} — typically 50% off standard pricing. Batch jobs complete within ~24 hours, ideal for non-realtime workloads like overnight data processing or content generation pipelines.`,
     });
   }
 

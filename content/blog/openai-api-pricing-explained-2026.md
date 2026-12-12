@@ -37,20 +37,20 @@ Here's how OpenAI describes each one:
 - **GPT-6.1 Terra** (2026-10-26) costs half as much as 6.1 Sol. OpenAI calls it "a fast, efficient model for visual reasoning, precise computer use, and clear, natural writing". OpenAI doesn't say how it ranks against Sol on general reasoning.
 - **GPT-6 Luna** (2026-09-22) is OpenAI's "most efficient model for focused, high-volume tasks", and it has the full {{ctx:gpt-6-luna}} context window.
 
-### GPT-5.x models still available
+### GPT-5.x models and retirement status
 
 | Model | Input / Output (per 1M) | Cached input | Status |
 |---|---|---|---|
-| [{{name:gpt-5-5-pro}}](/gpt-5-5-pro-cost-calculator) | {{pair:gpt-5-5-pro}} | {{cached:gpt-5-5-pro}} | Active. The most expensive model we track |
+| [{{name:gpt-5-5-pro}}](/gpt-5-5-pro-cost-calculator) | {{pair:gpt-5-5-pro}} | No discount | Active. No published long-context Batch price |
 | [{{name:gpt-5-5}}](/gpt-5-5-cost-calculator) | {{pair:gpt-5-5}} | {{cached:gpt-5-5}} | Active |
 | [{{name:gpt-5-6-sol}}](/gpt-5-6-sol-cost-calculator) | {{pair:gpt-5-6-sol}} | {{cached:gpt-5-6-sol}} | Active, same price as base [{{name:gpt-5-6}}](/gpt-5-6-cost-calculator) |
 | [{{name:gpt-5-6-terra}}](/gpt-5-6-terra-cost-calculator) | {{pair:gpt-5-6-terra}} | {{cached:gpt-5-6-terra}} | Active |
 | [{{name:gpt-5-6-luna}}](/gpt-5-6-luna-cost-calculator) | {{pair:gpt-5-6-luna}} | {{cached:gpt-5-6-luna}} | Active |
-| [{{name:gpt-5-mini}}](/gpt-5-mini-cost-calculator) | {{pair:gpt-5-mini}} | {{cached:gpt-5-mini}} | **Retires 2026-12-11** |
+| [{{name:gpt-5-mini}}](/gpt-5-mini-cost-calculator) | {{pair:gpt-5-mini}} | {{cached:gpt-5-mini}} | **Retired 2026-12-11** |
 
 Compare each GPT-5.6 tier with the GPT-6 model that replaces it: GPT-5.6 Sol at {{pair:gpt-5-6-sol}} against GPT-6.1 Sol at {{pair:gpt-6-1-sol}}, and GPT-5.6 Luna at {{pair:gpt-5-6-luna}} against GPT-6 Luna at {{pair:gpt-6-luna}}. At the time of writing, the older model costs more on both input and output. Unless a GPT-5.x model is pinned in a workflow you can't retest yet, the price argument favours moving.
 
-**GPT-5 mini retires on 2026-12-11.** The obvious replacement on price is GPT-6 Luna: {{call:gpt-6-luna}} per call against {{call:gpt-5-mini}} for GPT-5 mini. Note that GPT-5 mini has no Batch price in our data, while GPT-6 Luna does. Run your own test set before you switch, because a price comparison says nothing about output quality on your task.
+**GPT-5 mini retired on 2026-12-11.** [OpenAI recommends](https://developers.openai.com/api/docs/deprecations) [GPT-6.1 Terra](/gpt-6-1-terra-cost-calculator). Compare the new rates and run your own test set before migrating.
 
 **o4-mini was retired on 2026-10-23.** If you still have it in code or in a cost model, it needs replacing. For reasoning-heavy work, start testing with GPT-6.1 Sol.
 
@@ -89,12 +89,12 @@ This means caching is no longer free. A prefix written once and never read again
 
 ### 4. Prompts over 272K tokens
 
-GPT-6.1 Sol and Terra accept {{ctx:gpt-6-1-sol}} tokens of input, but the standard rate doesn't cover all of it. OpenAI bills prompts over 272K tokens at a higher long-context rate:
+GPT-6.1 Sol and Terra have a {{ctx:gpt-6-1-sol}} total context window. OpenAI bills prompts over 272K tokens at a higher long-context rate:
 
 - **GPT-6.1 Sol**: $4.00 input / $15.00 output per 1M (OpenAI's long-context rate)
 - **GPT-6.1 Terra**: $2.00 input / $7.50 output per 1M (OpenAI's long-context rate)
 
-That's twice the standard input price and 1.5 times the standard output price. Our calculator applies the standard rate only, so for prompts over 272K it will **understate** the bill. If you regularly send whole codebases or long document sets, it's often cheaper to retrieve the relevant pieces and stay under 272K.
+That's twice the standard input price and 1.5 times the standard output price. The calculator counts all input tokens, including cache hits. Above 272K it applies the higher tier to the **entire request**, including output. It supports Standard, cached reads and Batch separately; cache writes are not included. If you regularly send whole codebases or long document sets, it's often cheaper to retrieve the relevant pieces and stay under 272K.
 
 ### 5. Batch API: half price
 
@@ -123,7 +123,7 @@ Batch suits work where nobody is waiting for the answer: overnight content gener
 3. **Stay under 272K tokens** on GPT-6.1 unless the extra context earns its long-context rate.
 4. **Batch anything that can wait**, at 50% off.
 5. **Cap output.** At five times the input price, output tokens are the expensive ones.
-6. **Get off retiring models early**: GPT-5 mini retires on 2026-12-11.
+6. **Get off retiring models early**: GPT-5 mini retired on 2026-12-11.
 
 ## Cheaper non-OpenAI options
 
@@ -137,4 +137,4 @@ To model your own workload, use the [calculator](/). It has a caching slider and
 
 ---
 
-*Prices on this page come from the site dataset, which is checked daily against the LiteLLM registry. The over-272K long-context rates are quoted from OpenAI and aren't in our dataset. Always confirm on [OpenAI's pricing page](https://openai.com/api/pricing) before committing budget.*
+*Prices on this page come from the site dataset, which is checked daily against the LiteLLM registry. The long-context tiers are based on [OpenAI’s pricing tables](https://developers.openai.com/api/docs/pricing). Always confirm on [OpenAI's pricing page](https://openai.com/api/pricing) before committing budget.*
