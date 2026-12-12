@@ -59,7 +59,7 @@ Where it wins: high-volume chat, classification, extraction and routing where yo
 
 Its list price is in the same range as GPT-6 Luna's: {{pair:claude-haiku-5-5}}, {{call:claude-haiku-5-5}} per call, cached input {{cached:claude-haiku-5-5}}, batch {{batch-pair:claude-haiku-5-5}}. Two things make its real cost different from what that suggests:
 
-- **The list price only covers prompts up to 100K tokens.** Above 100K, Haiku 5.5 costs 5× per token. It is the one current Claude model without flat pricing across its {{ctx:claude-haiku-5-5}} window, so long-document work belongs elsewhere. The calculator shows the up-to-100K price.
+- **The list price only covers prompts up to 100K tokens.** Above 100K, Haiku 5.5 costs 5× per token. It is the one current Claude model without flat pricing across its {{ctx:claude-haiku-5-5}} window, so long-document work belongs elsewhere. The calculator automatically switches tiers above 100K input tokens.
 - **Its tokenizer counts roughly 30% more tokens** for the same text than Claude Haiku 4.5's did. Equal per-token prices do not mean equal per-request bills — count your own prompts before comparing.
 
 Within 100K it is still far cheaper than Claude Haiku 4.5 was: Anthropic puts the average saving at about 75%. Anthropic positions it for classification, extraction and routing, and recommends Sonnet or Opus 5.5 for agentic coding.
@@ -84,7 +84,7 @@ The other slots go to models that cost a bit more per call but bring something t
 - **{{name:mistral-large-3}}** ({{pair:mistral-large-3}}) — Mistral's flagship-tier model at a budget price: strong at coding and dozens of European languages, with EU-friendly hosting. No caching or batch price, and a {{ctx:mistral-large-3}} window. [Calculator →](/mistral-large-3-cost-calculator)
 - **{{name:gemini-3-flash}}** ({{pair:gemini-3-flash}}) — Google's high-throughput multimodal model with a {{ctx:gemini-3-flash}} window and cheap cached input ({{cached:gemini-3-flash}}). [Calculator →](/gemini-3-flash-cost-calculator)
 
-**One retiring model is still in the table.** {{name:gpt-5-mini}} ({{call:gpt-5-mini}} per call) retires on **2026-12-11**. It appears in the ranking because it's still callable, but don't start a new project on it — GPT-6 Luna is cheaper per call and has a much bigger window.
+**Historical comparison:** {{name:gpt-5-mini}} ({{call:gpt-5-mini}} per call) retired on **2026-12-11** and is excluded from the ranking. OpenAI recommends [GPT-6.1 Terra](/gpt-6-1-terra-cost-calculator).
 
 ## Just outside the table: the value tier
 
@@ -152,18 +152,18 @@ If your workload tolerates asynchronous processing, OpenAI, Anthropic and Google
 
 ### 4. Prompt length
 
-Two current models price long prompts differently: **Claude Haiku 5.5 costs 5× per token above 100K tokens**, and **GPT-6.1 Sol and Terra switch to a higher long-context rate above 272K**. If your typical prompt is past those lines, the table above understates their cost. Claude Sonnet 5.5 and Opus 5.5 are priced flat across their 1M windows; for anything else, check the model page before assuming the base rate holds.
+Check long-context pricing separately: **Claude Haiku 5.5 costs 5× per token above 100K tokens**, and **GPT-6 Luna, GPT-6.1 Sol, Terra and other listed OpenAI models switch to a higher rate above 272K input tokens**. If your typical prompt is past those lines, the table above understates their cost. Claude Sonnet 5.5 and Opus 5.5 are priced flat across their 1M windows; for anything else, check the model page before assuming the base rate holds.
 
 ### 5. Tokenizer and time
 
-Per-token prices only compare cleanly if the token counts match. Claude Haiku 5.5's tokenizer produces about 30% more tokens than Haiku 4.5's for the same text, so measure real prompts. And prices don't stand still: Gemini 3.8 Flash's introductory price ends 2026-12-31 and doubles on 2027-01-01, and GPT-5 mini disappears on 2026-12-11. Check [/changes](/changes) before you commit a budget.
+Per-token prices only compare cleanly if the token counts match. Claude Haiku 5.5's tokenizer produces about 30% more tokens than Haiku 4.5's for the same text, so measure real prompts. And prices don't stand still: Gemini 3.8 Flash's introductory price ends 2026-12-31 and doubles on 2027-01-01. Check [/changes](/changes) before you commit a budget.
 
 ## How to actually pick a model
 
 A practical decision tree:
 
 1. **Is the task hard reasoning or agentic coding?** → Claude Sonnet 5.5 or GPT-6.1 Sol; Claude Opus 5.5 or GPT-6 Astra when those fall short.
-2. **Is the context routinely > 100K tokens?** → avoid Claude Haiku 5.5's upper tier and price the alternatives at your real prompt length (GPT-6 Luna, DeepSeek V4-Flash, the Gemini Flash models). Above 272K, factor in GPT-6.1's long-context rate.
+2. **Is the context routinely > 100K tokens?** → avoid Claude Haiku 5.5's upper tier and price the alternatives at your real prompt length (GPT-6 Luna, DeepSeek V4-Flash, the Gemini Flash models). Above 272K, check the long-context rate for the OpenAI model you selected.
 3. **Is the workload cache-heavy with stable prompts?** → compare cached rates (DeepSeek V4-Flash, GPT-6 Luna, Claude Haiku 5.5), and include cache-write costs for Anthropic and GPT-6.1.
 4. **Is the workload batchable (non-realtime)?** → anything with a batch price, usually at half off.
 5. **Default high-volume simple tasks?** → GPT-6 Luna or Claude Haiku 5.5 (prompts under 100K).

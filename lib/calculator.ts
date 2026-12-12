@@ -3,6 +3,7 @@ import type {
   CostBreakdown,
   CostComparison,
   Model,
+  ModelPricing,
   MonthlyEstimate,
 } from "./types";
 
@@ -12,13 +13,36 @@ function priceFor(tokens: number, perMillion: number): number {
   return (tokens / TOKENS_PER_MILLION) * perMillion;
 }
 
+/**
+ * Choose a tier before splitting out cache hits, and never multiply only the
+ * excess tokens. Only models with published tiers opt in (see provider sources
+ * in models.json). Missing cache / Batch prices are not free tokens.
+ */
+export function pricingFor(model: Model, inputTokens: number): ModelPricing {
+  const p = model.pricing;
+  const tier = p.longContext;
+  if (!tier || inputTokens <= tier.aboveInputTokens) return p;
+
+  const { inputMultiplier: input, outputMultiplier: output } = tier;
+  return {
+    ...p,
+    input: p.input * input,
+    output: p.output * output,
+    cachedInput: tier.cachedReads === false || p.cachedInput === null ? null : p.cachedInput * input,
+    cacheWrite: p.cacheWrite === null ? null : p.cacheWrite * input,
+    batchInput: !tier.batch || p.batchInput === null ? null : p.batchInput * input,
+    batchOutput: !tier.batch || p.batchOutput === null ? null : p.batchOutput * output,
+  };
+}
+
 export function calculateStandard(
   inputTokens: number,
   outputTokens: number,
   model: Model,
 ): CostBreakdown {
-  const inputCost = priceFor(inputTokens, model.pricing.input);
-  const outputCost = priceFor(outputTokens, model.pricing.output);
+  const pricing = pricingFor(model, inputTokens);
+  const inputCost = priceFor(inputTokens, pricing.input);
+  const outputCost = priceFor(outputTokens, pricing.output);
   return { inputCost, outputCost, totalCost: inputCost + outputCost };
 }
 
@@ -28,14 +52,15 @@ export function calculateCached(
   model: Model,
   cachedPortion: number,
 ): CostBreakdown | null {
-  if (model.pricing.cachedInput === null) return null;
+  const pricing = pricingFor(model, inputTokens);
+  if (pricing.cachedInput === null) return null;
   const clampedPortion = Math.max(0, Math.min(1, cachedPortion));
   const cachedTokens = inputTokens * clampedPortion;
   const uncachedTokens = inputTokens - cachedTokens;
   const inputCost =
-    priceFor(uncachedTokens, model.pricing.input) +
-    priceFor(cachedTokens, model.pricing.cachedInput);
-  const outputCost = priceFor(outputTokens, model.pricing.output);
+    priceFor(uncachedTokens, pricing.input) +
+    priceFor(cachedTokens, pricing.cachedInput);
+  const outputCost = priceFor(outputTokens, pricing.output);
   return { inputCost, outputCost, totalCost: inputCost + outputCost };
 }
 
@@ -44,11 +69,12 @@ export function calculateBatch(
   outputTokens: number,
   model: Model,
 ): CostBreakdown | null {
-  if (model.pricing.batchInput === null || model.pricing.batchOutput === null) {
+  const pricing = pricingFor(model, inputTokens);
+  if (pricing.batchInput === null || pricing.batchOutput === null) {
     return null;
   }
-  const inputCost = priceFor(inputTokens, model.pricing.batchInput);
-  const outputCost = priceFor(outputTokens, model.pricing.batchOutput);
+  const inputCost = priceFor(inputTokens, pricing.batchInput);
+  const outputCost = priceFor(outputTokens, pricing.batchOutput);
   return { inputCost, outputCost, totalCost: inputCost + outputCost };
 }
 

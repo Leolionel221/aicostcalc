@@ -20,10 +20,10 @@ import { AffiliateCTA } from "./AffiliateCTA";
 import { ModelPicker } from "./ModelPicker";
 import { CostComparisonStrip } from "./CostComparison";
 import { ScenarioTemplates, type Scenario } from "./ScenarioTemplates";
-import { calculateCost, calculateComparison } from "@/lib/calculator";
+import { calculateCost, calculateComparison, pricingFor } from "@/lib/calculator";
 import { ALL_CURRENCIES, formatCost, type CurrencyCode } from "@/lib/currency";
 import { track, trackDebounced } from "@/lib/analytics";
-import { cn } from "@/lib/utils";
+import { cn, formatRate } from "@/lib/utils";
 import { parseShareState, serializeShareState } from "@/lib/share-state";
 import type { Model } from "@/lib/types";
 
@@ -167,9 +167,15 @@ export function Calculator({ models, defaultModelId }: CalculatorProps) {
     [inputNum, outputNum, selectedModel, cachedPortion],
   );
 
+  const rates = pricingFor(selectedModel, inputNum);
   const isExactTokenizer = selectedModel.tokenization.encoder !== "approximate";
-  const supportsCaching = selectedModel.supports.caching && selectedModel.pricing.cachedInput !== null;
-  const supportsBatch = selectedModel.supports.batch && selectedModel.pricing.batchInput !== null;
+  const supportsCaching = selectedModel.supports.caching && rates.cachedInput !== null;
+  const supportsBatch = selectedModel.supports.batch && rates.batchInput !== null;
+
+  const batchActive = batchEnabled && supportsBatch;
+  const inputRate = batchActive ? rates.batchInput ?? rates.input : rates.input;
+  const outputRate = batchActive ? rates.batchOutput ?? rates.output : rates.output;
+  const readCache = !batchActive && cachingEnabled && supportsCaching;
 
   return (
     <Card className="w-full max-w-3xl">
@@ -183,7 +189,7 @@ export function Calculator({ models, defaultModelId }: CalculatorProps) {
             value={modelId}
             onChange={handleModelChange}
           />
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             {isExactTokenizer ? (
               <span className="inline-flex items-center gap-1 text-[color:var(--accent)]">
                 ✓ Exact tokenizer
@@ -194,10 +200,28 @@ export function Calculator({ models, defaultModelId }: CalculatorProps) {
               </span>
             )}
             <span>·</span>
-            <span>${selectedModel.pricing.input.toFixed(2)} in</span>
+            <span>${formatRate(inputRate)} in</span>
             <span>·</span>
-            <span>${selectedModel.pricing.output.toFixed(2)} out (per 1M)</span>
+            <span>${formatRate(outputRate)} out (per 1M)</span>
+            {batchActive && <span>· Batch</span>}
+            {readCache && rates.cachedInput !== null && (
+              <span>· ${formatRate(rates.cachedInput)} cached in (reads only)</span>
+            )}
           </div>
+          {rates.longContext && inputNum > rates.longContext.aboveInputTokens && (
+            <p className="text-xs text-muted-foreground">
+              Long-context rates apply to the whole request above {rates.longContext.aboveInputTokens.toLocaleString("en-US")} input tokens.
+            </p>
+          )}
+          {cachingEnabled && !supportsCaching && selectedModel.supports.caching && (
+            <p className="text-xs text-muted-foreground">No verified cache rate at this length. Showing uncached pricing.</p>
+          )}
+          {batchEnabled && !supportsBatch && selectedModel.supports.batch && (
+            <p className="text-xs text-muted-foreground">No published Batch rate at this length. Showing non-Batch pricing.</p>
+          )}
+          {selectedModel.limits.maxInput && inputNum > selectedModel.limits.maxInput && (
+            <p className="text-xs text-destructive">Exceeds this model’s maximum input. Estimate only.</p>
+          )}
         </div>
 
         {/* Scenario templates */}
@@ -254,7 +278,7 @@ export function Calculator({ models, defaultModelId }: CalculatorProps) {
                   <div className="space-y-1">
                     <Label htmlFor="caching-switch">Use prompt caching</Label>
                     {!supportsCaching && (
-                      <p className="text-xs text-muted-foreground">Not supported by this model</p>
+                      <p className="text-xs text-muted-foreground">No verified cached-read rate for this request</p>
                     )}
                   </div>
                   <Switch
@@ -288,7 +312,7 @@ export function Calculator({ models, defaultModelId }: CalculatorProps) {
                 <div className="space-y-1">
                   <Label htmlFor="batch-switch">Use Batch API (~24h, 50% off)</Label>
                   {!supportsBatch && (
-                    <p className="text-xs text-muted-foreground">Not supported by this model</p>
+                    <p className="text-xs text-muted-foreground">No published Batch rate for this request</p>
                   )}
                 </div>
                 <Switch

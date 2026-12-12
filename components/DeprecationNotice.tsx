@@ -16,23 +16,23 @@ const data = modelsData as ModelsData;
  * quoting the wrong price, and a reader picking a model has no other way to
  * find out from this page.
  *
- * Replacements are listed, not asserted: the registry carries retirement dates
- * but no successor mapping, so this offers the provider's other current models
- * rather than inventing an official upgrade path.
+ * Prefer a reviewed successor. Never present restricted-access variants as
+ * general replacements just because they are expensive.
  */
 export function DeprecationNotice({ model }: { model: Model }) {
   if (!model.deprecatedAt) return null;
 
   const retired = model.status === "deprecated";
-  const alternatives = data.models
+  const candidates = data.models
     .filter(
       (m) =>
         m.providerId === model.providerId &&
         m.id !== model.id &&
-        m.status !== "deprecated",
-    )
-    .sort((a, b) => b.pricing.input - a.pricing.input)
-    .slice(0, 3);
+        m.status === "active" &&
+        !/-(cyber|rosalind)$/.test(m.id),
+    );
+  const successor = candidates.find((m) => m.id === model.successorId);
+  const alternatives = successor ? [successor] : candidates.slice(0, 3);
 
   return (
     <div
@@ -62,7 +62,7 @@ export function DeprecationNotice({ model }: { model: Model }) {
           </p>
           {alternatives.length > 0 && (
             <p className="text-muted-foreground">
-              Still available from {model.provider}:{" "}
+              {successor ? "Suggested replacement" : `Other models from ${model.provider}`}:{" "}
               {alternatives.map((m, i) => (
                 <span key={m.id}>
                   {i > 0 && ", "}
@@ -74,6 +74,13 @@ export function DeprecationNotice({ model }: { model: Model }) {
                   </Link>
                 </span>
               ))}
+              {model.id === "gpt-5-mini" && successor && (
+                <>. For tool use, migrate to the Responses API.{" "}
+                  <a className="underline" href="https://developers.openai.com/api/docs/deprecations">
+                    OpenAI migration guidance
+                  </a>
+                </>
+              )}
             </p>
           )}
         </div>

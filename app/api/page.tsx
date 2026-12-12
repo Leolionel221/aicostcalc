@@ -229,6 +229,13 @@ GET /api/v1/changes?provider=anthropic&limit=20`}
     "cacheWrite": null,            // null if not supported
     "batchInput": 2.50,            // null if not supported
     "batchOutput": 15.00,
+    "longContext": {              // optional; applies to the entire request
+      "aboveInputTokens": 272000, // strictly greater than, including cache hits
+      "inputMultiplier": 2,       // also applies to cached input
+      "outputMultiplier": 1.5,
+      "batch": true,              // false: no long-context Batch rates listed
+      "cachedReads": true         // optional; false if no verified long rate
+    },
     "imagePerImage": null,         // null until image pricing added (V1.1)
     "reasoningOutput": null,
     "fineTunedInput": null,
@@ -236,10 +243,10 @@ GET /api/v1/changes?provider=anthropic&limit=20`}
   },
 
   "limits": {
-    "contextWindow": 1050000,
+    "contextWindow": 1050000,     // maxInput is a separate optional limit
     "maxOutput": 128000,
     "maxImagesPerRequest": null,
-    "knowledgeCutoff": "2026-02"
+    "knowledgeCutoff": "2025-12-01"
   },
 
   "tokenization": {

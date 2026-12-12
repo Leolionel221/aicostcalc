@@ -157,7 +157,7 @@ If your prompts regularly cross those lines, price them at the higher tier. The 
 
 **2. Introductory prices.** {{name:gemini-3-8-flash}} lists at {{pair:gemini-3-8-flash}}, but that's an introductory price that ends **2026-12-31**; from 2027-01-01 it doubles. Budget anything long-running on the standard rate.
 
-**3. Retirements.** A model you priced in May may not exist in December. Claude Haiku 4.5 retired on 2026-10-15 and o4-mini on 2026-10-23; {{name:gpt-5-mini}} retires on 2026-12-11. Migrating means re-measuring — a new model can have a different tokenizer, a different price tier, or both.
+**3. Retirements.** A model you priced in May may not exist in December. Claude Haiku 4.5 retired on 2026-10-15 and o4-mini on 2026-10-23; {{name:gpt-5-mini}} retired on 2026-12-11. Migrating means re-measuring — a new model can have a different tokenizer, a different price tier, or both.
 
 ## The full pricing surface
 

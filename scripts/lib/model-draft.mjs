@@ -124,7 +124,9 @@ export function deriveUseCases(entry, ctx, category) {
   return [...uc];
 }
 
-const money = (x) => `$${x.toFixed(2)}`;
+export const money = (x) => `$${x.toLocaleString("en-US", {
+  minimumFractionDigits: 2, maximumFractionDigits: 10, useGrouping: false,
+})}`;
 const ctxLabel = (n) => (n >= 1_000_000 ? "1M" : `${Math.round(n / 1000)}K`);
 
 /**
@@ -208,10 +210,10 @@ export function buildDraft(key, entry, models, today) {
       ],
       priceHistory: [{ date: today, input, output, note: "First listed; auto-drafted from LiteLLM registry" }],
       i18n: {
-        en: { tagline: `${name} — ${money(input)}/${money(output)} per 1M tokens, ${ctxLabel(ctx)} context`,
-              description: `${name} is priced at ${money(input)} input / ${money(output)} output per 1M tokens, with a ${ctxLabel(ctx)} context window and ${ctxLabel(maxOut)} max output.${cacheEn}${cmpEn} A 1,000-in / 500-out call costs $${call.toFixed(5)}.` },
-        zh: { tagline: `${name} —— 输入 ${money(input)} / 输出 ${money(output)}（每 1M token），${ctxLabel(ctx)} 上下文`,
-              description: `${name} 定价为输入 ${money(input)} / 输出 ${money(output)}（每 1M token），${ctxLabel(ctx)} 上下文，${ctxLabel(maxOut)} 最大输出。${cacheZh}${cmpZh}一次 1000 输入 / 500 输出的调用约 $${call.toFixed(5)}。` },
+        en: { tagline: `${name} — ${money(input)}/${money(output)} per 1M tokens, ${ctxLabel(ctx)} max input`,
+              description: `${name} is priced at ${money(input)} input / ${money(output)} output per 1M tokens, with ${ctxLabel(ctx)} max input and ${ctxLabel(maxOut)} max output.${cacheEn}${cmpEn} A 1,000-in / 500-out call costs $${call.toFixed(5)}.` },
+        zh: { tagline: `${name} —— 输入 ${money(input)} / 输出 ${money(output)}（每 1M token），${ctxLabel(ctx)} 最大输入`,
+              description: `${name} 定价为输入 ${money(input)} / 输出 ${money(output)}（每 1M token），${ctxLabel(ctx)} 最大输入，${ctxLabel(maxOut)} 最大输出。${cacheZh}${cmpZh}一次 1000 输入 / 500 输出的调用约 $${call.toFixed(5)}。` },
       },
       draft: {
         generatedAt: today,

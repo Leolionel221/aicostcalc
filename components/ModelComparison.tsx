@@ -6,7 +6,7 @@ import { ArrowUpDown, ArrowUp, ArrowDown, EyeOff } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { calculateStandard } from "@/lib/calculator";
+import { calculateStandard, pricingFor } from "@/lib/calculator";
 import { formatCost, type CurrencyCode } from "@/lib/currency";
 import { modelSlug } from "@/lib/seo";
 import { track } from "@/lib/analytics";
@@ -50,7 +50,7 @@ export function ModelComparison({
       .map((m) => {
         const cost = calculateStandard(inputNum, outputNum, m);
         return {
-          model: m,
+          model: { ...m, pricing: pricingFor(m, inputNum) },
           totalCost: cost.totalCost,
         };
       });
