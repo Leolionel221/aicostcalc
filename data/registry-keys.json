@@ -53,6 +53,9 @@
     "claude-mythos-5-2": "claude-mythos-5-2",
     "gpt-6-2-astra": "gpt-6.2-astra",
     "gpt-6-2-sol": "gpt-6.2-sol",
-    "gpt-6-3-astra": "gpt-6.3-astra"
+    "gpt-6-3-astra": "gpt-6.3-astra",
+    "claude-opus-5-6": "claude-opus-5-6",
+    "claude-sonnet-5-6": "claude-sonnet-5-6",
+    "gpt-6-2-cyber": "gpt-6.2-cyber"
   }
 }
