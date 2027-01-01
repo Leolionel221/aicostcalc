@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1",
-  "lastUpdated": "2026-12-25",
+  "lastUpdated": "2027-01-01",
   "_note": "Prices are reconciled every day against LiteLLM's public model registry (github.com/BerriAI/litellm) by .github/workflows/sync-prices.yml; `lastChecked` is the date of the latest run, each model's `lastVerified` the last day its values matched. Moves over 60% in a day are held for a human and checked against the provider's own pricing page. Provider pricing can change without notice — verify before making financial decisions.",
   "models": [
     {
@@ -68,12 +68,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -187,12 +187,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -305,12 +305,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -417,12 +417,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -529,12 +529,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -818,12 +818,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -908,12 +908,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -998,12 +998,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -1087,12 +1087,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -1177,12 +1177,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -1319,12 +1319,12 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "input": 0.75,
-        "output": 3.75,
-        "cachedInput": 0.075,
+        "input": 1.5,
+        "output": 7.5,
+        "cachedInput": 0.15,
         "cacheWrite": null,
-        "batchInput": 0.375,
-        "batchOutput": 1.875,
+        "batchInput": 0.75,
+        "batchOutput": 3.75,
         "imagePerImage": null,
         "imageTokensFormula": null,
         "reasoningOutput": null,
@@ -1355,12 +1355,12 @@
         "fineTuning": true,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -1385,6 +1385,12 @@
           "input": 0.75,
           "output": 3.75,
           "note": "Corrected to match LiteLLM registry (site previously listed $1.5/$7.5)"
+        },
+        {
+          "date": "2027-01-01",
+          "input": 1.5,
+          "output": 7.5,
+          "note": "Scheduled Google text pricing effective 2027-01-01 (including Batch)"
         }
       ],
       "i18n": {
@@ -1456,12 +1462,12 @@
         "fineTuning": true,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -1546,12 +1552,12 @@
         "fineTuning": true,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -1637,12 +1643,12 @@
         "fineTuning": true,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -1727,12 +1733,12 @@
         "fineTuning": true,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -1816,12 +1822,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -1918,12 +1924,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -2008,12 +2014,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -2187,12 +2193,12 @@
         "fineTuning": true,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -2277,12 +2283,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         }
       ],
       "priceHistory": [
@@ -2369,12 +2375,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -2545,12 +2551,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         }
       ],
       "priceHistory": [
@@ -2630,12 +2636,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         }
       ],
       "priceHistory": [
@@ -2715,12 +2721,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         }
       ],
       "priceHistory": [
@@ -2806,12 +2812,12 @@
         "fineTuning": false,
         "structuredOutput": false
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -2901,12 +2907,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         }
       ],
       "priceHistory": [
@@ -2987,12 +2993,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -3176,12 +3182,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -3271,12 +3277,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -3361,12 +3367,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -3452,12 +3458,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -3550,12 +3556,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -3652,12 +3658,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -3747,12 +3753,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -3838,12 +3844,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -3933,7 +3939,7 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "official",
@@ -3948,7 +3954,7 @@
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -4041,7 +4047,7 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "official",
@@ -4051,7 +4057,7 @@
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -4143,7 +4149,7 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "official",
@@ -4158,7 +4164,7 @@
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -4244,7 +4250,7 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "official",
@@ -4259,7 +4265,7 @@
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         }
       ],
       "priceHistory": [
@@ -4359,7 +4365,7 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "official",
@@ -4369,7 +4375,7 @@
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -4454,12 +4460,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -4561,12 +4567,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -4655,12 +4661,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -4749,12 +4755,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -4850,12 +4856,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -4956,12 +4962,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -5063,12 +5069,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -5162,12 +5168,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -5256,12 +5262,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -5349,12 +5355,12 @@
         "fineTuning": false,
         "structuredOutput": true
       },
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "type": "community",
           "url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-          "fetchedAt": "2026-12-31"
+          "fetchedAt": "2027-01-01"
         },
         {
           "type": "official",
@@ -5386,5 +5392,5 @@
       }
     }
   ],
-  "lastChecked": "2026-12-31"
+  "lastChecked": "2027-01-01"
 }
